@@ -1,43 +1,37 @@
-# Repository Guidelines
+# レポジトリガイドライン
 
-## Project Structure & Module Organization
+## プロジェクト構成とモジュール管理
 
-This repository currently stores SwitchBot API reference material rather than application code.
+このリポジトリは現時点でアプリケーションコードではなく、SwitchBot APIに関するリファレンスマテリアルが格納されています。
 
-- `docs_Switch_bot_official/README.md` contains the official SwitchBot API v1.1 documentation.
-- `AGENT.md` is present but empty; prefer updating `AGENTS.md` for contributor and agent guidance.
-- `.gitignore` ignores macOS `.DS_Store` files.
+- `docs_Switch_bot_official/README.md` にはSwitchBot公式API v1.1 のドキュメントが含まれています。
+- `AGENT.md` ファイルは存在しますが空です。コントリビューターやエージェント向けのガイダンスは、`AGENTS.md` を更新してください。
+- `.gitignore` にはmacOSの `.DS_Store` ファイルを無視する設定が含まれています。
 
-Keep documentation-related files under `docs_Switch_bot_official/` unless adding a new top-level contributor, project, or automation file.
+新しいトップレベルのコントリビューター、プロジェクト、または自動化ファイルを追加する場合を除き、ドキュメント関連ファイルは `docs_Switch_bot_official/` 以下にまとめてください。
 
-## Build, Test, and Development Commands
+## ビルド、テスト、開発コマンド
 
-There is no build system, package manager manifest, or automated test suite in the current repository. Useful local checks are documentation-focused:
+このリポジトリにはビルドシステム、パッケージマネージャのマニフェスト、または自動テストスイートはありません。基本的にドキュメント中心のローカルチェックのみ実施されています：
 
-- `rg "term" docs_Switch_bot_official/README.md` searches the API reference quickly.
-- `wc -l docs_Switch_bot_official/README.md` checks document size after large edits.
-- `git diff -- docs_Switch_bot_official/README.md AGENTS.md` reviews documentation changes before committing.
+- `rg "term" docs_Switch_bot_official/README.md` ですばやくAPIリファレンスを全文検索できます。
+- `wc -l docs_Switch_bot_official/README.md` で大幅な編集後のドキュメント行数を確認できます。
+- `git diff -- docs_Switch_bot_official/README.md AGENTS.md` でコミット前にドキュメントの変更点を確認できます。
 
-If code is added later, include its install, run, lint, and test commands in the relevant README and update this guide.
+今後コードを追加する場合は、そのインストール・実行・リント・テスト方法について、該当するREADMEに記載しこのガイドも更新してください。
 
-## Coding Style & Naming Conventions
+## コーディングスタイル・命名規則
 
-Use Markdown for documentation. Keep headings descriptive, preserve existing API names exactly, and avoid reflowing large sections unless the edit requires it. Prefer fenced code blocks with language tags for examples, such as ` ```python ` or ` ```javascript `.
+ドキュメントにはMarkdownを使用してください。見出しは分かりやすく記述し、API名称など既存の名称は正確に保持しましょう。必要ない限り大規模な段落の整形や流し替えは避け、コード例は ` ```python ` や ` ```javascript ` のように言語タグ付きのフェンスコードブロックを使ってください。
 
-Use clear file names that describe the content. Existing naming uses `docs_Switch_bot_official`; do not rename it unless the change is intentional and references are updated.
+ファイル名は内容を明示するものに。既存の `docs_Switch_bot_official` という命名を変更する場合、意図的かつ他の参照も更新されていることを確認してください。
 
-## Testing Guidelines
+## コミットとプルリクエストのガイドライン
 
-For documentation changes, verify links, headings, tables, and code examples manually. Before submitting, run `git diff` and scan for accidental whitespace-only churn or unrelated formatting changes.
+最近のコミットは `Add official switch bot api docs` や `Update .gitignore` のように、簡潔で命令形のメッセージを採用しています。同様のスタイルを維持し、最初の行を端的に、変更内容を具体的に記述してください。
 
-When adding executable code, add tests next to the code or in a dedicated `tests/` directory. Name tests after the behavior being verified, for example `test_signature_generation.py`.
+プルリクエストには概要、変更対象のファイル・セクション、手動で確認した内容を明記してください。APIドキュメントの更新時は、根拠となるアップストリームのソースやリリースノートへのリンクを添えてください。
 
-## Commit & Pull Request Guidelines
+## セキュリティと設定の注意点
 
-Recent commits use short, imperative messages such as `Add official switch bot api docs` and `Update .gitignore`. Follow that style: keep the first line concise and describe the concrete change.
-
-Pull requests should include a summary, the files or sections changed, and any manual verification performed. For API documentation updates, link the upstream source or release note that justifies the change.
-
-## Security & Configuration Tips
-
-Do not commit SwitchBot tokens, secret keys, request signatures, device IDs, or personal account data. Use placeholder values in examples and keep local environment files untracked if code or scripts are introduced.
+SwitchBotのトークン、秘密鍵、リクエスト署名、デバイスID、個人アカウント情報はコミットしないでください。サンプルにはダミー値を使い、コードやスクリプトを追加した場合ローカル環境変数ファイルは追跡対象外にしましょう。
