@@ -2,8 +2,9 @@
 
 ## プロジェクト構成とモジュール管理
 
-このリポジトリは現時点でアプリケーションコードではなく、SwitchBot APIに関するリファレンスマテリアルが格納されています。
+このリポジトリには、SwitchBot APIに関するリファレンスマテリアルと Next.js アプリの土台が格納されています。
 
+- `app/` には Next.js App Router の画面を配置します。
 - `docs_Switch_bot_official/README.md` にはSwitchBot公式API v1.1 のドキュメントが含まれています。
 - `AGENT.md` ファイルは存在しますが空です。コントリビューターやエージェント向けのガイダンスは、`AGENTS.md` を更新してください。
 - `.gitignore` にはmacOSの `.DS_Store` ファイルを無視する設定が含まれています。
@@ -12,11 +13,17 @@
 
 ## ビルド、テスト、開発コマンド
 
-このリポジトリにはビルドシステム、パッケージマネージャのマニフェスト、または自動テストスイートはありません。基本的にドキュメント中心のローカルチェックのみ実施されています：
+Next.js アプリの基本コマンドは以下です：
+
+- `npm install` で依存関係をインストールします。
+- `npm run dev` で開発サーバーを起動します。
+- `npm run build` で本番ビルドを確認します。
+
+ドキュメント中心のローカルチェックは以下です：
 
 - `rg "term" docs_Switch_bot_official/README.md` ですばやくAPIリファレンスを全文検索できます。
 - `wc -l docs_Switch_bot_official/README.md` で大幅な編集後のドキュメント行数を確認できます。
-- `git diff -- docs_Switch_bot_official/README.md AGENTS.md` でコミット前にドキュメントの変更点を確認できます。
+- `git diff` でコミット前に変更点を確認できます。
 
 今後コードを追加する場合は、そのインストール・実行・リント・テスト方法について、該当するREADMEに記載しこのガイドも更新してください。
 
