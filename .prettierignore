@@ -1,0 +1,5 @@
+node_modules
+.next
+out
+package-lock.json
+docs_Switch_bot_official/README.md
