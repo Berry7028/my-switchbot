@@ -1,21 +1,11 @@
-const devices = [
-  { name: "Living Room Hub", type: "Hub 2", status: "Online", value: "24.1C" },
-  { name: "Desk Meter", type: "Meter Plus", status: "Online", value: "52%" },
-  {
-    name: "Bedroom Curtain",
-    type: "Curtain 3",
-    status: "Idle",
-    value: "Closed",
-  },
-];
+import { DeviceActions } from "./device-actions";
+import { fetchSwitchBotDevices } from "../lib/switchbot";
 
-const actions = [
-  "API token を環境変数に移す",
-  "デバイス一覧 API を接続する",
-  "操作コマンドの送信画面を作る",
-];
+export const dynamic = "force-dynamic";
 
-export default function Home() {
+export default async function Home() {
+  const { devices, configured, error } = await fetchSwitchBotDevices();
+
   return (
     <main className="page-shell">
       <section className="hero">
@@ -29,8 +19,8 @@ export default function Home() {
           </p>
         </div>
         <div className="status-panel" aria-label="API status">
-          <span>API scaffold</span>
-          <strong>Ready</strong>
+          <span>API connection</span>
+          <strong>{configured ? "Live" : "Env required"}</strong>
         </div>
       </section>
 
@@ -40,31 +30,53 @@ export default function Home() {
             <h2>Devices</h2>
             <span>{devices.length} items</span>
           </div>
-          <div className="device-list">
-            {devices.map((device) => (
-              <article className="device-card" key={device.name}>
-                <div>
-                  <h3>{device.name}</h3>
-                  <p>{device.type}</p>
-                </div>
-                <div className="device-meta">
-                  <strong>{device.value}</strong>
-                  <span>{device.status}</span>
-                </div>
-              </article>
-            ))}
-          </div>
+          {error ? <p className="notice">{error}</p> : null}
+          {devices.length > 0 ? (
+            <div className="device-list">
+              {devices.map((device) => (
+                <article className="device-card" key={device.id}>
+                  <div className="device-main">
+                    <div>
+                      <h3>{device.name}</h3>
+                      <p>{device.type}</p>
+                    </div>
+                    <div className="device-meta">
+                      <strong>
+                        {device.source === "infrared" ? "IR" : "API"}
+                      </strong>
+                      <span>
+                        {device.enableCloudService === false
+                          ? "Cloud off"
+                          : "Ready"}
+                      </span>
+                    </div>
+                  </div>
+                  <DeviceActions
+                    deviceId={device.id}
+                    commands={device.commands}
+                  />
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="empty-state">表示できるデバイスがありません。</p>
+          )}
         </div>
 
         <div className="panel">
           <div className="panel-header">
-            <h2>Next Steps</h2>
+            <h2>Environment</h2>
           </div>
-          <ol className="action-list">
-            {actions.map((action) => (
-              <li key={action}>{action}</li>
-            ))}
-          </ol>
+          <dl className="env-list">
+            <div>
+              <dt>SWITCHBOT_TOKEN</dt>
+              <dd>{configured ? "Set" : "Missing"}</dd>
+            </div>
+            <div>
+              <dt>SWITCHBOT_SECRET</dt>
+              <dd>{configured ? "Set" : "Missing"}</dd>
+            </div>
+          </dl>
         </div>
       </section>
     </main>
